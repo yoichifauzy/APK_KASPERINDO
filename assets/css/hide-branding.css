@@ -1,0 +1,52 @@
+/* Hide hosting-injected branding/footer ad */
+#server-footer-ad {
+  display: none !important;
+}
+
+/* Global Kasper logo sizing (used in sidebar/topbar headers across roles)
+   Desktop: 44px, Mobile: smaller to avoid cramped header */
+.logo-header img.navbar-brand,
+.main-header-logo img.navbar-brand {
+  height: 44px !important;
+  width: auto !important;
+}
+
+@media (max-width: 576px) {
+  .logo-header img.navbar-brand,
+  .main-header-logo img.navbar-brand {
+    height: 34px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo-header img.navbar-brand,
+  .main-header-logo img.navbar-brand {
+    height: 30px !important;
+  }
+}
+
+/* Chart responsiveness helpers (dashboards) */
+.chart-container.chart-stacked,
+.chart-container.chart-radar {
+  width: 100%;
+}
+
+/* Prevent Chart.js canvas overflow in cards (esp. radar on mobile) */
+.card .chart-container.chart-radar {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.card .chart-container.chart-radar canvas {
+  display: block;
+  max-width: 100% !important;
+}
+
+@media (max-width: 576px) {
+  .chart-container.chart-stacked {
+    height: 620px !important; /* JS may override dynamically */
+  }
+  .chart-container.chart-radar {
+    height: 320px !important;
+  }
+}
