@@ -109,5 +109,3 @@
         }, false);
     })();
 </script>
-
-<script src="../assets/js/admin-pjax.js"></script>

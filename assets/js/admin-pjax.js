@@ -1,6 +1,10 @@
 (function () {
   "use strict";
 
+  // Disabled: these PHP pages rely on page-local scripts and plugin assets
+  // that must run during a normal full-page navigation.
+  return;
+
   // PJAX for Admin pages: loads target PHP page via fetch, swaps main container,
   // updates title + URL, then runs page scripts placed after .wrapper.
 

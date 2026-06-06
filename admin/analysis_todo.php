@@ -214,6 +214,14 @@ include '../config/database.php';
                 console.log('sortable initialized on', $('.kanban-column .items').length, 'lists');
             }
 
+            function refreshLayout() {
+                [0, 80, 250, 600].forEach(function(delay) {
+                    setTimeout(function() {
+                        $(window).trigger('resize');
+                    }, delay);
+                });
+            }
+
             function loadAll() {
                 $.get('api_todo.php', function(res) {
                     if (!res.success) return alert('Gagal memuat data');
@@ -222,9 +230,7 @@ include '../config/database.php';
                         $('#col_' + item.status).append(renderItem(item));
                     });
                     setupSortable();
-                    setTimeout(function() {
-                        $(window).trigger('resize');
-                    }, 50);
+                    refreshLayout();
                 }, 'json');
             }
 
@@ -351,12 +357,15 @@ include '../config/database.php';
 
             initPage();
 
+            $(window).on('load', refreshLayout);
+
             window.addEventListener('pageshow', function() {
                 if (!initialized) {
                     initPage();
                     return;
                 }
                 loadAll();
+                refreshLayout();
             });
         });
     </script>

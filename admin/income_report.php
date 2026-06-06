@@ -637,14 +637,23 @@ $default_start = date('Y-m-d', strtotime('-29 days'));
                     [1, 'desc']
                 ],
                 ajax: {
-                    url: 'api_income_report.php?action=transactions_simple',
-                    dataSrc: 'data',
+                    url: 'api_income_report.php',
+                    dataSrc: function(json) {
+                        if (!json || json.ok === false) {
+                            console.error('Income transactions API error:', json && json.error ? json.error : json);
+                            return [];
+                        }
+                        return json.data || [];
+                    },
                     data: function(d) {
-                        // send filters as query params for the simple endpoint
                         return {
+                            action: 'transactions_simple',
                             from: $from.val(),
                             to: $to.val()
                         };
+                    },
+                    error: function(xhr) {
+                        console.error('Income transactions Ajax failed:', xhr.status, xhr.responseText);
                     }
                 },
                 columns: [{ // row number

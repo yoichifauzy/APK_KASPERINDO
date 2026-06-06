@@ -199,9 +199,7 @@ if (isset($_POST['login'])) {
                 <div class="card">
                     <div class="card-header text-center">
                         <!-- Centered logo above title -->
-                        <div class="mb-3">
-                            <img src="../assets/img/kasper.svg" alt="Kasper Logo" style="width:112px;height:auto;" />
-                        </div>
+
                         <div class="card-title fw-bold text-primary h4 mb-0">Selamat Datang di KASPER</div>
                         <div class="text-muted small">Masuk untuk mengelola akun dan data Anda</div>
                     </div>

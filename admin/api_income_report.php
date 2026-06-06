@@ -228,45 +228,55 @@ if ($action === 'transactions') {
 
 // simple transactions list (for client-side DataTable) — reuse operator query
 if ($action === 'transactions_simple') {
-    $where = "WHERE DATE(p.tanggal_bayar) BETWEEN ? AND ? AND p.status='lunas'";
-    $params = [$from, $to];
-    if ($category) {
-        $where .= " AND COALESCE(p.id_kategori, k.id_kategori)=?";
-        $params[] = $category;
-    }
+    try {
+        $where = "WHERE DATE(p.tanggal_bayar) BETWEEN ? AND ? AND p.status='lunas'";
+        $params = [$from, $to];
+        if ($category) {
+            $where .= " AND COALESCE(p.id_kategori, k.id_kategori)=?";
+            $params[] = $category;
+        }
 
-    $sql = "SELECT p.id_pembayaran, p.tanggal_bayar, p.status, COALESCE(p.jumlah, k.jumlah) AS jumlah, p.bukti,
-               kk.nama AS kategori_nama,
-               u_siswa.nama_lengkap AS siswa_nama,
-               u_siswa.username AS siswa_username,
-               k.keterangan AS kas_ket, " . $operator_select . "
-            FROM pembayaran p
-            LEFT JOIN user u_siswa ON p.id_user = u_siswa.id_user
-            LEFT JOIN kas k ON p.id_kas = k.id_kas
-            LEFT JOIN kas_kategori kk ON kk.id_kategori = COALESCE(p.id_kategori, k.id_kategori)" . $operator_join . "
-            " . $where . "
-            ORDER BY p.tanggal_bayar DESC, p.id_pembayaran DESC";
-    $stmt = $conn->prepare($sql);
-    $types = str_repeat('s', count($params));
-    if ($types) {
-        $stmt->bind_param($types, ...$params);
+        $sql = "SELECT p.id_pembayaran, p.tanggal_bayar, p.status, COALESCE(p.jumlah, k.jumlah) AS jumlah, p.bukti,
+                   kk.nama AS kategori_nama,
+                   u_siswa.nama_lengkap AS siswa_nama,
+                   u_siswa.username AS siswa_username,
+                   k.keterangan AS kas_ket, " . $operator_select . "
+                FROM pembayaran p
+                LEFT JOIN user u_siswa ON p.id_user = u_siswa.id_user
+                LEFT JOIN kas k ON p.id_kas = k.id_kas
+                LEFT JOIN kas_kategori kk ON kk.id_kategori = COALESCE(p.id_kategori, k.id_kategori)" . $operator_join . "
+                " . $where . "
+                ORDER BY p.tanggal_bayar DESC, p.id_pembayaran DESC";
+        $stmt = $conn->prepare($sql);
+        if (!$stmt) {
+            throw new RuntimeException($conn->error ?: 'Gagal menyiapkan query transaksi');
+        }
+        $types = str_repeat('s', count($params));
+        if ($types) {
+            $stmt->bind_param($types, ...$params);
+        }
+        if (!$stmt->execute()) {
+            throw new RuntimeException($stmt->error ?: 'Gagal menjalankan query transaksi');
+        }
+        $res = $stmt->get_result();
+        $rows = [];
+        while ($r = $res->fetch_assoc()) {
+            $rows[] = [
+                'id_pembayaran' => $r['id_pembayaran'],
+                'tanggal_bayar' => $r['tanggal_bayar'],
+                'nama_lengkap' => $r['siswa_nama'],
+                'kategori' => $r['kategori_nama'],
+                'jumlah' => floatval($r['jumlah']),
+                'status' => $r['status'],
+                'operator' => $r['operator_name'] ?? '',
+                'bukti' => $r['bukti']
+            ];
+        }
+        echo json_encode(['ok' => true, 'data' => $rows]);
+    } catch (Throwable $e) {
+        error_log('transactions_simple failed: ' . $e->getMessage());
+        echo json_encode(['ok' => false, 'data' => [], 'error' => $e->getMessage()]);
     }
-    $stmt->execute();
-    $res = $stmt->get_result();
-    $rows = [];
-    while ($r = $res->fetch_assoc()) {
-        $rows[] = [
-            'id_pembayaran' => $r['id_pembayaran'],
-            'tanggal_bayar' => $r['tanggal_bayar'],
-            'nama_lengkap' => $r['siswa_nama'],
-            'kategori' => $r['kategori_nama'],
-            'jumlah' => floatval($r['jumlah']),
-            'status' => $r['status'],
-            'operator' => $r['operator_name'] ?? '',
-            'bukti' => $r['bukti']
-        ];
-    }
-    echo json_encode(['ok' => true, 'data' => $rows]);
     exit;
 }
 

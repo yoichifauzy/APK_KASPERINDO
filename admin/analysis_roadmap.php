@@ -251,14 +251,18 @@ otorisasi(['admin', 'operator']);
             var initialized = false;
             var roadmapModal = new bootstrap.Modal(document.getElementById('modalRoadmap'));
 
-            function refreshLayout() {
-                setTimeout(function() {
-                    $(window).trigger('resize');
-                    if (timeline) {
-                        timeline.redraw();
-                        timeline.fit();
-                    }
-                }, 100);
+            function refreshLayout(shouldFit) {
+                [0, 80, 250, 600].forEach(function(delay) {
+                    setTimeout(function() {
+                        $(window).trigger('resize');
+                        if (timeline) {
+                            timeline.redraw();
+                            if (shouldFit) {
+                                timeline.fit();
+                            }
+                        }
+                    }, delay);
+                });
             }
 
             function loadItems(filterStatus) {
@@ -282,7 +286,7 @@ otorisasi(['admin', 'operator']);
                         });
                     });
                     renderList(data);
-                    refreshLayout();
+                    refreshLayout(true);
                 });
             }
 
@@ -408,9 +412,14 @@ otorisasi(['admin', 'operator']);
             initTimeline();
             loadItems('all');
 
+            $(window).on('load', function() {
+                refreshLayout(true);
+            });
+
             window.addEventListener('pageshow', function() {
                 initTimeline();
                 loadItems($('.status-filter.active').data('status') || 'all');
+                refreshLayout(true);
             });
         });
     </script>
