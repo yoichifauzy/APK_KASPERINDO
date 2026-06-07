@@ -2,6 +2,7 @@
 require_once '../config/cek_login.php';
 otorisasi(['admin']);
 include '../config/database.php';
+/** @var mysqli $conn */
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: manage_operator.php');

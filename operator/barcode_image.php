@@ -24,6 +24,7 @@ if (!preg_match('/^PAY-\d+-[0-9a-fA-F]{6}$/', $code)) {
 
 // verify code exists in DB and determine owner
 require_once __DIR__ . '/../config/database.php';
+/** @var mysqli $conn */
 $stmt = $conn->prepare("SELECT id_pembayaran, id_user FROM pembayaran WHERE barcode = ? LIMIT 1");
 $stmt->bind_param('s', $code);
 $stmt->execute();

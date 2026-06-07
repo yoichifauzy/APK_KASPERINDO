@@ -3,6 +3,7 @@ require_once '../config/cek_login.php';
 otorisasi(['admin', 'operator']);
 
 include '../config/database.php';
+/** @var mysqli $conn */
 
 // Ambil data ranking bergabung dengan user
 $sql = "SELECT r.id_ranking, r.id_user, r.jumlah_rajinnya, r.jumlah_telatnya, r.poin, u.nama_lengkap, u.username

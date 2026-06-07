@@ -3,7 +3,7 @@ require_once '../config/cek_login.php';
 otorisasi(['user']);
 
 include '../config/database.php';
-
+/** @var mysqli $conn */
 $storyprog_ready = false;
 if (isset($conn) && @mysqli_ping($conn)) {
     $chk = $conn->prepare("SELECT COUNT(*) AS cnt FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN ('storyprog_stories','storyprog_views')");

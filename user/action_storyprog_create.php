@@ -3,7 +3,7 @@ require_once '../config/cek_login.php';
 otorisasi(['user']);
 
 include '../config/database.php';
-
+/** @var mysqli $conn */
 if (!isset($conn) || !@mysqli_ping($conn)) {
     header('Location: storyprog.php?status=error&message=' . urlencode('Koneksi database tidak tersedia.'));
     exit;

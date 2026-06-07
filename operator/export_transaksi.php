@@ -3,7 +3,7 @@ require_once '../config/cek_login.php';
 otorisasi(['admin', 'operator']);
 
 include '../config/database.php';
-
+/** @var mysqli $conn */
 
 $format = isset($_GET['format']) ? strtolower($_GET['format']) : 'csv';
 

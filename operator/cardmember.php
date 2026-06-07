@@ -3,6 +3,7 @@ require_once '../config/cek_login.php';
 otorisasi(['admin', 'operator']);
 
 include '../config/database.php';
+/** @var mysqli $conn */
 
 // Fetch users and their rankings
 $sql = "SELECT u.id_user, u.nama_lengkap, u.username, u.profile_picture, u.background_picture, u.status, r.poin, r.jumlah_rajinnya, r.jumlah_telatnya

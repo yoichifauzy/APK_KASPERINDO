@@ -4,6 +4,7 @@ header('Content-Type: application/json');
 require_once '../config/cek_login.php';
 otorisasi(['admin', 'operator']);
 include '../config/database.php';
+/** @var mysqli $conn */
 
 $response = ['status' => 'error', 'message' => 'Invalid request.'];
 $method = $_SERVER['REQUEST_METHOD'];
@@ -44,7 +45,7 @@ if ($method === 'POST') {
                 $sql = "INSERT INTO jadwal_kegiatan (title, description, start_datetime, end_datetime, category, created_by) VALUES (?, ?, ?, ?, ?, ?)";
                 $stmt = $conn->prepare($sql);
                 $stmt->bind_param("ssssss", $title, $description, $start_datetime, $end_datetime, $category, $created_by);
-                
+
                 if ($stmt->execute()) {
                     $response = ['status' => 'success', 'message' => 'Agenda berhasil ditambahkan.'];
                 } else {
@@ -106,4 +107,3 @@ if ($method === 'POST') {
 
 $conn->close();
 echo json_encode($response);
-?>

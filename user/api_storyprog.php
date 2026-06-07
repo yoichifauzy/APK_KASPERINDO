@@ -5,7 +5,7 @@ otorisasi(['user']);
 header('Content-Type: application/json; charset=utf-8');
 
 include '../config/database.php';
-
+/** @var mysqli $conn */
 function json_out($payload, $code = 200)
 {
     http_response_code($code);

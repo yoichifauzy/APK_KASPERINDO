@@ -3,7 +3,7 @@
 // Read-only API returning aggregated payment list similar to operator/payment_list.php
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/../config/database.php';
-
+/** @var mysqli $conn */
 $validJenis = ['pemasukan', 'pengeluaran'];
 $jenis = isset($_GET['jenis']) ? trim($_GET['jenis']) : 'pemasukan';
 if (!in_array($jenis, $validJenis, true)) $jenis = 'pemasukan';

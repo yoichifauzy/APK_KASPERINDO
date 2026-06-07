@@ -3,6 +3,7 @@ require_once '../config/cek_login.php';
 otorisasi(['admin', 'operator']);
 
 include '../config/database.php';
+/** @var mysqli $conn */
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (isset($_POST['id'], $_POST['tema'], $_POST['isi'])) {

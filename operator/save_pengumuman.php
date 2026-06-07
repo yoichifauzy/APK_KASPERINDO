@@ -4,6 +4,7 @@ require_once '../config/cek_login.php';
 require_once '../config/database.php';
 
 otorisasi(['admin', 'operator']);
+/** @var mysqli $conn */
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Sanitize and retrieve form data

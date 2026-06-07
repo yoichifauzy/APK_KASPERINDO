@@ -5,6 +5,7 @@ otorisasi(['admin', 'operator']);
 include '../config/database.php';
 require_once __DIR__ . '/../config/notification_helpers.php';
 require_once __DIR__ . '/../kaspermod/lib.php';
+/** @var mysqli $conn */
 
 $uid_notif = kaspermod_session_user_id();
 if (isset($conn) && $uid_notif > 0) {

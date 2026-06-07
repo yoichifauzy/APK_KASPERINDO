@@ -9,6 +9,7 @@ $profile_picture = htmlspecialchars($_SESSION['profile_picture'] ?? 'default.png
 // If profile picture or name not in session, try to fetch from DB when id is available
 if ((empty($_SESSION['profile_picture']) || empty($_SESSION['nama_lengkap'])) && isset($_SESSION['id_user'])) {
     include_once __DIR__ . '/../../config/database.php';
+    /** @var mysqli $conn */
     if (isset($conn)) {
         $stmt = $conn->prepare('SELECT nama_lengkap, profile_picture FROM user WHERE id_user = ? LIMIT 1');
         $stmt->bind_param('i', $_SESSION['id_user']);

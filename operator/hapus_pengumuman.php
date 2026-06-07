@@ -3,6 +3,7 @@ require_once '../config/cek_login.php';
 otorisasi(['admin', 'operator']);
 
 include '../config/database.php';
+/** @var mysqli $conn */
 
 if (isset($_GET['id'])) {
     $id = $_GET['id'];
@@ -36,4 +37,3 @@ $conn->close();
 // Redirect back to the announcements page
 header("location: pengumuman.php");
 exit();
-?>

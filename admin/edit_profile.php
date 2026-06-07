@@ -3,6 +3,7 @@ require_once '../config/cek_login.php';
 otorisasi(['admin']);
 
 include '../config/database.php';
+/** @var mysqli $conn */
 
 if (session_status() == PHP_SESSION_NONE) session_start();
 $flash = null;

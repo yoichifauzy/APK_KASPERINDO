@@ -18,6 +18,7 @@ if (!preg_match('/^PAY-\d+-[0-9a-fA-F]{6}$/', $code)) {
 
 $require_db = __DIR__ . '/../config/database.php';
 require_once $require_db;
+/** @var mysqli $conn */
 
 // determine which creator column exists so we can return a friendly operator display
 $creator_join = '';

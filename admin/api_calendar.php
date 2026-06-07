@@ -1,6 +1,7 @@
 <?php
 require_once '../config/cek_login.php';
 include '../config/database.php';
+/** @var mysqli $conn */
 header('Content-Type: application/json; charset=utf-8');
 
 // only admin permitted to access calendar API

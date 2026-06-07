@@ -3,6 +3,7 @@ require_once __DIR__ . '/../config/cek_login.php';
 otorisasi(['operator']);
 
 include '../config/database.php';
+/** @var mysqli $conn */
 
 // Load admins list
 $admins = [];

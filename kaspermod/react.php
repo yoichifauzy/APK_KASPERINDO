@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../config/cek_login.php';
 otorisasi(['admin', 'operator', 'user']);
 require_once __DIR__ . '/../config/database.php';
+/** @var mysqli $conn */
 require_once __DIR__ . '/lib.php';
 
 $currentUserId = kaspermod_session_user_id();

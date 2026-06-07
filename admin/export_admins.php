@@ -2,6 +2,7 @@
 require_once '../config/cek_login.php';
 otorisasi(['admin']);
 include '../config/database.php';
+/** @var mysqli $conn */
 
 header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename=admins_export_' . date('Ymd') . '.csv');

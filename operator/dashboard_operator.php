@@ -3,6 +3,7 @@ require_once '../config/cek_login.php';
 otorisasi(['admin', 'operator']);
 
 include '../config/database.php';
+/** @var mysqli $conn */
 
 // Data untuk Grafik Arus Kas (7 Hari Terakhir)
 $chart_labels = [];

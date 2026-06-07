@@ -1,6 +1,7 @@
 <?php
 require_once '../config/cek_login.php';
 include '../config/database.php';
+/** @var mysqli $conn */
 header('Content-Type: application/json; charset=utf-8');
 $q = $conn->prepare("SELECT id_user, nama_lengkap, username FROM user WHERE status='aktif' ORDER BY nama_lengkap ASC");
 $q->execute();

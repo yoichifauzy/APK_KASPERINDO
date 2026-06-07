@@ -2,7 +2,7 @@
 require_once '../config/cek_login.php';
 otorisasi(['admin']);
 include '../config/database.php';
-
+/** @var mysqli $conn */
 $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 if ($id <= 0) {
     header('Location: manage_admin.php');

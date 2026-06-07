@@ -3,6 +3,7 @@ require_once '../config/cek_login.php';
 otorisasi(['admin', 'operator']);
 
 include '../config/database.php';
+/** @var mysqli $conn */
 
 // Load TCPDF library
 require_once __DIR__ . '/../vendor/tcpdf/tcpdf.php';

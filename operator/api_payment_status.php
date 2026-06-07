@@ -6,6 +6,7 @@ otorisasi(['admin', 'operator', 'user']);
 header('Content-Type: application/json; charset=utf-8');
 
 include '../config/database.php';
+/** @var mysqli $conn */
 
 $period = isset($_GET['period']) ? intval($_GET['period']) : 4;
 if ($period !== 4 && $period !== 6) {

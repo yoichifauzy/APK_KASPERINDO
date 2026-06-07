@@ -3,7 +3,7 @@ require_once '../config/cek_login.php';
 otorisasi(['user']);
 
 include '../config/database.php';
-
+/** @var mysqli $conn */
 if (session_status() == PHP_SESSION_NONE) session_start();
 $currentUserId = $_SESSION['id_user'] ?? null;
 if (!$currentUserId) {

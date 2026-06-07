@@ -1,3 +1,7 @@
+<?php
+
+/** @var mysqli $conn */
+?>
 <div class="container">
     <div class="page-inner">
         <div

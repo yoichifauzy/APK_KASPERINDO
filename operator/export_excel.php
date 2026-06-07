@@ -2,6 +2,7 @@
 require_once '../config/cek_login.php';
 otorisasi(['admin', 'operator']);
 include '../config/database.php';
+/** @var mysqli $conn */
 
 $report_type = $_GET['report'] ?? 'cash_flow';
 
@@ -19,7 +20,9 @@ if ($report_type === 'cash_flow') {
     $kategori_list = [];
     $result_kategori = $conn->query("SELECT id_kategori, nama FROM kas_kategori");
     if ($result_kategori) {
-        while ($row = $result_kategori->fetch_assoc()) { $kategori_list[$row['id_kategori']] = $row['nama']; }
+        while ($row = $result_kategori->fetch_assoc()) {
+            $kategori_list[$row['id_kategori']] = $row['nama'];
+        }
     }
 
     $periode = $_GET['periode'] ?? 'bulanan';
@@ -32,31 +35,40 @@ if ($report_type === 'cash_flow') {
         case 'harian':
             $tanggal = $_GET['tanggal'] ?? date('Y-m-d');
             $where_clauses[] = "DATE(tanggal) = ?";
-            $params[] = $tanggal; $types .= 's';
+            $params[] = $tanggal;
+            $types .= 's';
             break;
         case 'mingguan':
             $tanggal_awal = $_GET['tanggal_awal'] ?? date('Y-m-d', strtotime('monday this week'));
             $tanggal_akhir = $_GET['tanggal_akhir'] ?? date('Y-m-d', strtotime('sunday this week'));
             $where_clauses[] = "DATE(tanggal) BETWEEN ? AND ?";
-            $params[] = $tanggal_awal; $params[] = $tanggal_akhir; $types .= 'ss';
+            $params[] = $tanggal_awal;
+            $params[] = $tanggal_akhir;
+            $types .= 'ss';
             break;
         case 'tahunan':
             $tahun = $_GET['tahun'] ?? date('Y');
             $where_clauses[] = "YEAR(tanggal) = ?";
-            $params[] = $tahun; $types .= 's';
+            $params[] = $tahun;
+            $types .= 's';
             break;
         default:
             $bulan = $_GET['bulan'] ?? date('m');
             $tahun = $_GET['tahun_bulan'] ?? date('Y');
             $where_clauses[] = "MONTH(tanggal) = ? AND YEAR(tanggal) = ?";
-            $params[] = $bulan; $params[] = $tahun; $types .= 'ss';
+            $params[] = $bulan;
+            $params[] = $tahun;
+            $types .= 'ss';
             break;
     }
 
     if (!empty($filter_kategori) && is_array($filter_kategori)) {
         $in_placeholder = implode(',', array_fill(0, count($filter_kategori), '?'));
         $where_clauses[] = "id_kategori IN ($in_placeholder)";
-        foreach ($filter_kategori as $cat_id) { $params[] = $cat_id; $types .= 'i'; }
+        foreach ($filter_kategori as $cat_id) {
+            $params[] = $cat_id;
+            $types .= 'i';
+        }
     }
 
     $where_clauses_pembayaran = [];
@@ -68,14 +80,14 @@ if ($report_type === 'cash_flow') {
     $where_sql_kas = 'WHERE jenis = \'pengeluaran\' AND ' . implode(' AND ', $where_clauses);
 
     $sql = "SELECT tanggal_bayar as tanggal, 'Iuran Kas' as keterangan, id_kategori, jumlah as pemasukan, 0 as pengeluaran FROM pembayaran {$where_sql_pembayaran} UNION ALL SELECT tanggal, keterangan, id_kategori, 0 as pemasukan, jumlah as pengeluaran FROM kas {$where_sql_kas} ORDER BY tanggal ASC";
-    
+
     $union_params = array_merge($params, $params);
     $union_types = $types . $types;
     $stmt = $conn->prepare($sql);
 
     // Write header
     fputcsv($output, ['Tanggal', 'Kategori', 'Keterangan', 'Pemasukan', 'Pengeluaran']);
-    
+
     if ($stmt) {
         $stmt->bind_param($union_types, ...$union_params);
         $stmt->execute();
@@ -100,7 +112,6 @@ if ($report_type === 'cash_flow') {
         fputcsv($output, ['Arus Kas Bersih', $total_pemasukan - $total_pengeluaran]);
         $stmt->close();
     }
-
 } elseif ($report_type === 'balance_sheet') {
     // --- Re-use logic from balance_sheet.php ---
     $tanggal_awal = $_GET['tanggal_awal'] ?? date('Y-m-01');
@@ -140,7 +151,7 @@ if ($report_type === 'cash_flow') {
     fputcsv($output, ['Total Pemasukan (Aset)', $total_pemasukan]);
     fputcsv($output, ['Total Pengeluaran (Kewajiban)', $total_pengeluaran]);
     fputcsv($output, ['Saldo Akhir Periode', $saldo_akhir]);
-    
+
     $stmt1->close();
     $stmt2->close();
     $stmt3->close();
@@ -150,4 +161,3 @@ if ($report_type === 'cash_flow') {
 fclose($output);
 $conn->close();
 exit();
-?>

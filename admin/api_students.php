@@ -2,6 +2,7 @@
 require_once '../config/cek_login.php';
 otorisasi(['admin']);
 include '../config/database.php';
+/** @var mysqli $conn */
 
 // DataTables server-side processing
 $draw = isset($_GET['draw']) ? intval($_GET['draw']) : 0;

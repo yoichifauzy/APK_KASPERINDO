@@ -2,6 +2,7 @@
 
 include '../config/database.php';
 
+
 function uploadFile($file, $target_dir, $allowed_extensions)
 {
     $file_name = basename($file["name"]);

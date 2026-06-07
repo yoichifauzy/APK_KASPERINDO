@@ -2,6 +2,7 @@
 require_once '../config/cek_login.php';
 otorisasi(['admin']);
 include '../config/database.php';
+/** @var mysqli $conn */
 
 header('Content-Type: application/json; charset=utf-8');
 

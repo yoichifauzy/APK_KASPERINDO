@@ -3,6 +3,7 @@ require_once '../config/cek_login.php';
 otorisasi(['user']);
 
 include '../config/database.php';
+/** @var mysqli $conn */
 require_once __DIR__ . '/../config/notification_helpers.php';
 require_once __DIR__ . '/../kaspermod/lib.php';
 

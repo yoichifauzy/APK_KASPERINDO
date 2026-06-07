@@ -5,6 +5,7 @@ otorisasi(['admin', 'operator']);
 include '../config/database.php';
 
 include '../config/database.php'; // pastikan koneksi ada: $conn (mysqli)
+/** @var mysqli $conn */
 
 // Helper: ambil setting
 function get_setting($conn, $key, $default = null)

@@ -2,6 +2,7 @@
 require_once '../config/cek_login.php';
 otorisasi(['admin', 'operator']);
 include '../config/database.php';
+/** @var mysqli $conn */
 
 // Default date range: this month
 $tanggal_awal = $_GET['tanggal_awal'] ?? date('Y-m-01');

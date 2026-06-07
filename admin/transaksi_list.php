@@ -3,6 +3,7 @@ require_once '../config/cek_login.php';
 otorisasi(['admin']);
 
 include '../config/database.php';
+/** @var mysqli $conn */
 
 // Ambil daftar pembayaran lengkap dengan kategori dan dibuat_oleh (operator pembuat kas)
 $colDita = null;

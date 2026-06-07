@@ -4,6 +4,7 @@ otorisasi(['operator']);
 
 include '../config/database.php';
 require_once __DIR__ . '/../kaspermod/lib.php';
+/** @var mysqli $conn */
 
 $currentUserId = kaspermod_session_user_id();
 $role = $_SESSION['role'] ?? 'operator';

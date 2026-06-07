@@ -4,6 +4,7 @@ require_once '../config/cek_login.php';
 otorisasi(['admin', 'operator']);
 
 include '../config/database.php';
+/** @var mysqli $conn */
 
 // Fetch discussion topics
 $query_topics = "SELECT

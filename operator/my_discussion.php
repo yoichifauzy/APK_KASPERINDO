@@ -5,6 +5,7 @@ otorisasi(['admin', 'operator', 'user']);
 
 include '../config/database.php';
 require_once __DIR__ . '/../config/notification_helpers.php';
+/** @var mysqli $conn */
 
 $current_user_id = $_SESSION['id_user'];
 $topic_id = null;
